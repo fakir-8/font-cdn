@@ -43,15 +43,18 @@ Then use the CSS families:
 
 All three files are static weight 400, style `normal`. Each `font.css` uses `font-display: swap` and relative `./…woff2` URLs.
 
-Total WOFF2 payload: **280,176 bytes (273.61 KB)**. The whole repository is well below jsDelivr's 150 MB repo limit and 20 MB per-file limit.
+Exact tagged tree size: **319,155 bytes (311.67 KB)**, including the README, CSS, license files, and test page. Total WOFF2 payload: **280,176 bytes (273.61 KB)**. This is well below jsDelivr's 150 MB repo limit and 20 MB per-file limit.
 
 ## Test page
 
-Open [test/index.html](test/index.html) or the live CDN copy:
+Open [test/index.html](test/index.html) in a browser, or serve it locally so the browser receives it as HTML:
 
-<https://cdn.jsdelivr.net/gh/fakir-8/font-cdn@v1.0.0/test/index.html>
+```bash
+python3 -m http.server 8080 --directory test
+# Open http://localhost:8080/
+```
 
-The page preconnects to jsDelivr, preloads Kalpurush, renders Bengali conjuncts (`ক্ষ, জ্ঞ, ন্ত্র, স্ক্র, কৃষ্ণ, ৳ ১,২৩৪.৫৬`) and Latin text, and prints `LOADED` or `FAILED` for each family after `document.fonts.ready`.
+jsDelivr serves `.html` files as `text/plain`, so the CDN copy of the test page is raw source, not a rendered page. The page itself loads all fonts from the pinned `@v1.0.0` URLs. It preconnects to jsDelivr, preloads Kalpurush, renders Bengali conjuncts (`ক্ষ, জ্ঞ, ন্ত্র, স্ক্র, কৃষ্ণ, ৳ ১,২৩৪.৫৬`) and Latin text, and prints `LOADED` or `FAILED` for each family after `document.fonts.ready`.
 
 ## Versioning and caching
 
