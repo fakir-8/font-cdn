@@ -1,0 +1,15 @@
+{
+  "name": "Inter Tight",
+  "designer": "Rasmus Andersson",
+  "foundry": "The Inter Project Authors",
+  "description": "A compact Latin UI face with tight spacing, crisp forms, and strong legibility at display sizes.",
+  "source": "https://github.com/google/fonts/tree/main/ofl/intertight",
+  "scripts": ["Latin"],
+  "tags": ["Latin", "Display", "UI", "Sans"],
+  "generic": "sans-serif",
+  "fallbackFamilies": ["Google Sans Flex"],
+  "preview": {
+    "large": "Tight, clear, ready.",
+    "small": "ABCDEFGHIJKLMNOPQRSTUVWXYZ · 0123456789"
+  }
+}

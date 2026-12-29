@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Font Gallery · font-cdn</title>
+  <meta name="description" content="A compact, open-source font gallery for Bangla and Latin type. Live specimens, a type tester, and copy-ready jsDelivr CSS links.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#library">Skip to font library</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M9.5 3a6.5 6.5 0 1 0 3.98 11.64l4.44 4.44 1.42-1.42-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M11 5h2v10.17l3.59-3.58L18 13l-6 6-6-6 1.41-1.41L11 15.17V5Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M13.17 5 11.76 6.41 16.34 11H4v2h12.34l-4.58 4.59L13.17 19 20 12l-6.83-7Z"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9Zm-6 8h3v7h3v-7h3V9H3v3Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4Zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7ZM5 18v2h14v-2H5Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-8a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 16a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7ZM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7Z"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M10 18h4v-2h-4v2ZM3 6v2h18V6H3Zm3 7h12v-2H6v2Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z"/></symbol>
+  </svg>
+
+  <header class="top-app-bar" id="top">
+    <div class="app-bar wrap">
+      <a class="brand" href="#top" aria-label="Font Gallery home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <rect width="32" height="32" rx="8" fill="currentColor"/>
+            <path d="M8.5 23 14 9h2.6L22 23h-3l-1.1-3.2h-5.4L11.4 23H8.5Zm4.9-5.8h3.5L15.1 12l-1.7 5.2Z" fill="#fbf9f4"/>
+            <circle cx="24" cy="9" r="3" fill="#c2572b"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Font Gallery</span>
+          <span class="brand-sub">font-cdn · jsDelivr</span>
+        </span>
+      </a>
+      <nav class="app-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#library">Library</a>
+        <a class="nav-link" href="#tester">Tester</a>
+        <button class="nav-link nav-link--button" type="button" data-action="howto" data-font="current">How to use</button>
+      </nav>
+      <a class="icon-btn app-github" href="https://github.com/fakir-8/font-cdn" target="_blank" rel="noopener" aria-label="Open font-cdn on GitHub" title="GitHub repository">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Open-source type <span class="eyebrow-sep">·</span> <span lang="bn">বাংলা + Latin</span></p>
+        <h1 id="hero-title">Good type,<br><span class="accent">ready to ship.</span></h1>
+        <p class="hero-lede">A compact, open-source font library for Bangla and Latin interfaces. Every family is served from jsDelivr at a pinned release, with the CSS and files you need to move faster.</p>
+        <div class="hero-actions">
+          <a class="btn btn--filled" href="#library">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"></use></svg>
+            Browse the library
+          </a>
+          <a class="btn btn--outlined" href="#tester">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-type"></use></svg>
+            Open type tester
+          </a>
+        </div>
+        <ul class="hero-notes" aria-label="Gallery highlights">
+          <li><svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Pinned CDN links</li>
+          <li><svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Copy-ready CSS</li>
+          <li><svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>OFL licenses included</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-label="Type specimen preview">
+        <div class="hero-tile hero-tile--green">
+          <div class="hero-tile-top">
+            <span class="tile-kicker">Kalpurush · Bangla</span>
+            <span class="tile-chip">400</span>
+          </div>
+          <p class="hero-bn" lang="bn">আমার সোনার বাংলা</p>
+          <p class="hero-bn-small" lang="bn">ক্ষ, জ্ঞ, ন্ত্র, স্ক্র, কৃষ্ণ</p>
+        </div>
+        <div class="hero-tile hero-tile--paper">
+          <div class="hero-tile-top">
+            <span class="tile-kicker">Inter Tight · Latin</span>
+            <span class="tile-chip tile-chip--orange">Display</span>
+          </div>
+          <p class="hero-latin">Tight &amp; clear.</p>
+          <p class="hero-latin-small">Aa Bb Cc · 0123456789</p>
+        </div>
+        <div class="hero-stamp" aria-hidden="true">
+          <span>font</span><span>cdn</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap stats-wrap" aria-label="Library highlights">
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-label">Families</span>
+          <strong class="stat-value" data-stat="fonts">—</strong>
+          <span class="stat-note">Ready to use</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Styles</span>
+          <strong class="stat-value" data-stat="styles">—</strong>
+          <span class="stat-note">WOFF2 files</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Payload</span>
+          <strong class="stat-value" data-stat="size">—</strong>
+          <span class="stat-note">Total font weight</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Release</span>
+          <strong class="stat-value" data-stat="tag">—</strong>
+          <span class="stat-note">Pinned on jsDelivr</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="library" aria-labelledby="library-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">01 · The library</p>
+          <h2 id="library-title">Find your next typeface.</h2>
+        </div>
+        <span class="count-pill" id="library-count">Loading fonts</span>
+      </div>
+
+      <div class="toolbar surface-card" role="search" aria-label="Search and filter fonts">
+        <div class="search-field">
+          <label class="visually-hidden" for="search-input">Search fonts</label>
+          <svg class="icon search-icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+          <input id="search-input" type="search" placeholder="Search fonts, scripts, or tags" autocomplete="off" spellcheck="false">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button class="icon-btn icon-btn--small search-clear" id="search-clear" type="button" aria-label="Clear search" title="Clear search" hidden>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label" id="filter-label"><svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#i-filter"></use></svg>Filter</span>
+          <div class="chip-row" id="filter-chips" role="group" aria-labelledby="filter-label"></div>
+        </div>
+      </div>
+
+      <div class="results-line">
+        <p class="results-status" id="results-status" role="status" aria-live="polite">Loading fonts…</p>
+        <span class="results-hint">Press <kbd>/</kbd> to search</span>
+      </div>
+
+      <div class="font-grid" id="font-grid" aria-live="polite" aria-busy="true">
+        <div class="skeleton-card" aria-hidden="true">
+          <span class="sk sk--title"></span>
+          <span class="sk sk--line sk--short"></span>
+          <span class="sk sk--specimen"></span>
+          <span class="sk sk--line"></span>
+          <span class="sk sk--line sk--short"></span>
+          <div class="sk-row"><span class="sk sk--pill"></span><span class="sk sk--pill"></span></div>
+        </div>
+        <div class="skeleton-card" aria-hidden="true">
+          <span class="sk sk--title"></span>
+          <span class="sk sk--line sk--short"></span>
+          <span class="sk sk--specimen"></span>
+          <span class="sk sk--line"></span>
+          <span class="sk sk--line sk--short"></span>
+          <div class="sk-row"><span class="sk sk--pill"></span><span class="sk sk--pill"></span></div>
+        </div>
+        <div class="skeleton-card" aria-hidden="true">
+          <span class="sk sk--title"></span>
+          <span class="sk sk--line sk--short"></span>
+          <span class="sk sk--specimen"></span>
+          <span class="sk sk--line"></span>
+          <span class="sk sk--line sk--short"></span>
+          <div class="sk-row"><span class="sk sk--pill"></span><span class="sk sk--pill"></span></div>
+        </div>
+      </div>
+
+      <div class="state-card" id="empty-state" hidden>
+        <span class="state-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></span>
+        <h3>No fonts match those filters.</h3>
+        <p>Try a different name, script, or tag.</p>
+        <button class="btn btn--tonal" type="button" data-action="reset-filters">Clear search and filters</button>
+      </div>
+
+      <div class="state-card state-card--error" id="error-state" hidden>
+        <span class="state-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg></span>
+        <h3>The manifest could not load.</h3>
+        <p id="error-message">Serve this folder over HTTP and check that fonts-manifest.json exists.</p>
+        <button class="btn btn--filled" type="button" data-action="retry-load">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-refresh"></use></svg>
+          Try again
+        </button>
+      </div>
+    </section>
+
+    <section class="section wrap" id="tester" aria-labelledby="tester-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 · Type tester</p>
+          <h2 id="tester-title">Try it with your own words.</h2>
+          <p class="section-lede">Switch families, change the size, or edit the text. The preview uses the real CDN font loaded on this page.</p>
+        </div>
+      </div>
+
+      <div class="tester-grid">
+        <div class="tester-controls surface-card">
+          <div class="field">
+            <label class="field-label" for="tester-font">Font family</label>
+            <div class="select-wrap">
+              <select id="tester-font" class="field-control"></select>
+              <svg class="icon select-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="tester-text">Preview text</label>
+              <span class="field-hint">Live</span>
+            </div>
+            <textarea id="tester-text" class="field-control field-textarea" rows="4" spellcheck="false" placeholder="Type something to preview…"></textarea>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="tester-size">Font size</label>
+              <output class="size-output" id="tester-size-value" for="tester-size">48 px</output>
+            </div>
+            <input id="tester-size" class="range" type="range" min="20" max="112" step="1" value="48">
+            <div class="range-scale" aria-hidden="true"><span>20</span><span>66</span><span>112</span></div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="preset-label">Sample presets</span>
+            <div class="chip-row" id="preset-chips" role="group" aria-labelledby="preset-label">
+              <button class="chip" type="button" data-preset="bangla" aria-pressed="false"><span lang="bn">বাংলা যুক্তাক্ষর</span></button>
+              <button class="chip" type="button" data-preset="pangram" aria-pressed="false">English pangram</button>
+              <button class="chip" type="button" data-preset="ui" aria-pressed="false">UI labels</button>
+            </div>
+          </div>
+
+          <div class="tester-actions">
+            <button class="btn btn--tonal btn--full" id="tester-howto" type="button" data-action="howto" data-font="current">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>
+              How to use this font
+            </button>
+          </div>
+        </div>
+
+        <div class="tester-stage" aria-label="Live type preview">
+          <div class="tester-stage-top">
+            <div>
+              <span class="stage-kicker">Live preview</span>
+              <p class="stage-meta" id="tester-meta">Loading font…</p>
+            </div>
+            <span class="stage-badge">CDN · <span data-stat="tag">—</span></span>
+          </div>
+          <div class="tester-preview-wrap">
+            <p class="tester-preview" id="tester-preview" lang="bn">Loading…</p>
+          </div>
+          <div class="tester-stage-footer">
+            <span class="stage-foot-note">Rendered with the actual @font-face from jsDelivr.</span>
+            <span class="stage-guides" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="flow-title">
+      <div class="flow-band">
+        <div class="flow-intro">
+          <p class="kicker">03 · Zero-touch updates</p>
+          <h2 id="flow-title">Add a font. Tag a release. It appears.</h2>
+          <p class="section-lede">The gallery reads the repository at build time, so there is no manifest to edit by hand.</p>
+        </div>
+        <ol class="flow-steps">
+          <li>
+            <span class="flow-index">01</span>
+            <div>
+              <h3>Drop a folder</h3>
+              <p>Add <code>fonts/&lt;family&gt;/v1.0.0/</code> with <code>font.css</code> and WOFF2 files.</p>
+            </div>
+          </li>
+          <li>
+            <span class="flow-index">02</span>
+            <div>
+              <h3>Push a version tag</h3>
+              <p>Create a new <code>vX.Y.Z</code> tag so jsDelivr can pin the release.</p>
+            </div>
+          </li>
+          <li>
+            <span class="flow-index">03</span>
+            <div>
+              <h3>Actions rebuilds</h3>
+              <p>The workflow scans, validates, writes the manifest, and deploys Pages.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark--footer" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <rect width="32" height="32" rx="8" fill="currentColor"/>
+            <path d="M8.5 23 14 9h2.6L22 23h-3l-1.1-3.2h-5.4L11.4 23H8.5Zm4.9-5.8h3.5L15.1 12l-1.7 5.2Z" fill="#fbf9f4"/>
+            <circle cx="24" cy="9" r="3" fill="#c2572b"/>
+          </svg>
+        </span>
+        <div>
+          <strong>Font Gallery</strong>
+          <p>Open-source type, served fast from jsDelivr.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/fakir-8/font-cdn" target="_blank" rel="noopener">GitHub repository<svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg></a>
+        <a href="https://github.com/fakir-8/font-cdn/blob/main/README.md" target="_blank" rel="noopener">How it works<svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg></a>
+        <span class="footer-tag">Pinned to <code data-stat="tag">—</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-layer" id="drawer-layer" hidden>
+    <div class="scrim" data-action="close-drawer" aria-hidden="true"></div>
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+      <header class="drawer-head">
+        <div>
+          <p class="kicker">How to use</p>
+          <h2 id="drawer-title">Use this font</h2>
+          <p class="drawer-subtitle" id="drawer-subtitle"></p>
+        </div>
+        <button class="icon-btn" id="drawer-close" type="button" data-action="close-drawer" aria-label="Close how to use panel" title="Close">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">Font Gallery needs JavaScript to read fonts-manifest.json and render the specimens.</div></noscript>
+</body>
+</html>

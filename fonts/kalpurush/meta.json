@@ -1,0 +1,15 @@
+{
+  "name": "Kalpurush",
+  "designer": "Md. Tanbin Islam Siyam",
+  "foundry": "Avro Free Bangla Font Project",
+  "description": "A familiar Bengali text face with open counters, steady rhythm, and clear conjuncts for long-form reading.",
+  "source": "https://github.com/potasiyam/Kalpurush",
+  "scripts": ["Bangla"],
+  "tags": ["Bangla", "Body", "Serif"],
+  "generic": "serif",
+  "fallbackFamilies": ["Noto Sans Bengali CDN"],
+  "preview": {
+    "large": "আমার সোনার বাংলা",
+    "small": "ক্ষ, জ্ঞ, ন্ত্র, স্ক্র, কৃষ্ণ, ৳ ১,২৩৪.৫৬"
+  }
+}

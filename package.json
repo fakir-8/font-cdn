@@ -1,0 +1,17 @@
+{
+  "name": "font-cdn-gallery",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static, MD3 light-theme font gallery for the fakir-8/font-cdn jsDelivr release.",
+  "scripts": {
+    "manifest": "node scripts/build-manifest.mjs --out dist/fonts-manifest.json",
+    "build": "node scripts/build-manifest.mjs --out dist/fonts-manifest.json && node scripts/build-gallery.mjs --manifest dist/fonts-manifest.json",
+    "lint": "node scripts/check-gallery.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "check": "npm run test && npm run build && npm run lint"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

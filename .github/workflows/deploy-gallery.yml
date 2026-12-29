@@ -1,0 +1,72 @@
+name: Deploy Fonts Gallery
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+    paths:
+      - "fonts/**"
+      - "gallery/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/deploy-gallery.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and validate gallery
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with tags
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Run manifest tests
+        run: npm test
+
+      - name: Generate font manifest
+        run: node scripts/build-manifest.mjs --out dist/fonts-manifest.json
+
+      - name: Build and validate static gallery
+        run: node scripts/build-gallery.mjs --manifest dist/fonts-manifest.json
+
+      - name: Lint built gallery
+        run: npm run lint
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

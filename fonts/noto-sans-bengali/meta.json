@@ -1,0 +1,15 @@
+{
+  "name": "Noto Sans Bengali",
+  "designer": "Joana Ranito & Jelle Bosma",
+  "foundry": "Monotype Design Team / Google Fonts",
+  "description": "A clear, modern Bengali sans serif with balanced proportions and careful mark placement for interfaces.",
+  "source": "https://github.com/google/fonts/tree/main/ofl/notosansbengali",
+  "scripts": ["Bangla"],
+  "tags": ["Bangla", "UI", "Sans"],
+  "generic": "sans-serif",
+  "fallbackFamilies": ["Kalpurush CDN"],
+  "preview": {
+    "large": "স্পষ্ট বাংলা হরফ",
+    "small": "ক্ষ, জ্ঞ, ন্ত্র, স্ক্র, কৃষ্ণ, ৳ ১,২৩৪.৫৬"
+  }
+}
