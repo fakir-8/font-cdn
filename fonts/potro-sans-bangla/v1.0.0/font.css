@@ -1,0 +1,35 @@
+/* Potro Sans Bangla (4 weights) — Codepotro Fonts.
+   Sourced from Fontbd: https://fontbd.com/free-font/potro-sans-bangla/
+   SIL Open Font License 1.1. See OFL.txt in this folder. */
+
+@font-face {
+  font-family: "Potro Sans Bangla CDN";
+  src: url("./potrosansbangla-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Potro Sans Bangla CDN";
+  src: url("./potrosansbangla-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Potro Sans Bangla CDN";
+  src: url("./potrosansbangla-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Potro Sans Bangla CDN";
+  src: url("./potrosansbangla-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

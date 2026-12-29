@@ -238,14 +238,14 @@ function getFilteredFonts() {
 
 function fontCardTemplate(font) {
   const bangla = usesBangla(font);
-  const pills = font.styles
-    .map(
-      (style) =>
-        `<span class="pill pill--weight">${esc(style.weightLabel)}</span>${
-          style.style !== "normal" ? `<span class="pill pill--style">${esc(style.styleLabel)}</span>` : ""
-        }`,
-    )
-    .join("");
+  const weightLabels = [...new Set(font.styles.map((style) => style.weightLabel))];
+  const styleLabels = [
+    ...new Set(font.styles.filter((style) => style.style !== "normal").map((style) => style.styleLabel)),
+  ];
+  const pills = [
+    ...weightLabels.map((label) => `<span class="pill pill--weight">${esc(label)}</span>`),
+    ...styleLabels.map((label) => `<span class="pill pill--style">${esc(label)}</span>`),
+  ].join("");
 
   return `
     <article class="font-card" data-font-card="${esc(font.id)}">

@@ -1,8 +1,8 @@
 # font-cdn
 
-A small, version-pinned font CDN on GitHub + jsDelivr. It serves three open-source fonts with relative-path CSS bundles and WOFF2 files.
+A small, version-pinned font CDN on GitHub + jsDelivr. It serves five open-source font families with relative-path CSS bundles and WOFF2 files.
 
-All URLs use the release tag **`@v1.0.0`**, never `@main`. jsDelivr caches tagged releases on its edge for one year; `@main` can be cached for up to 12 hours.
+All URLs use the current release tag **`@v1.1.0`**, never `@main`. jsDelivr caches tagged releases on its edge for one year; `@main` can be cached for up to 12 hours.
 
 Browse, test, and copy snippets for every published family in **Fonts Gallery**: <https://fakir-8.github.io/font-cdn/>.
 
@@ -15,21 +15,29 @@ Add these tags to `<head>`:
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 <!-- Optional: preload only the font used above the fold -->
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/fakir-8/font-cdn@v1.0.0/fonts/kalpurush/v1.0.0/kalpurush-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/fakir-8/font-cdn@v1.1.0/fonts/potro-sans-bangla/v1.0.0/potrosansbangla-regular.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- Potro Sans Bangla: Bengali body and UI, 400/500/600/700 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fakir-8/font-cdn@v1.1.0/fonts/potro-sans-bangla/v1.0.0/font.css">
+
+<!-- Hadi: Bengali display, regular and italic -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fakir-8/font-cdn@v1.1.0/fonts/hadi/v1.0.0/font.css">
 
 <!-- Kalpurush: Bengali body text -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fakir-8/font-cdn@v1.0.0/fonts/kalpurush/v1.0.0/font.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fakir-8/font-cdn@v1.1.0/fonts/kalpurush/v1.0.0/font.css">
 
 <!-- Noto Sans Bengali: Bengali UI text -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fakir-8/font-cdn@v1.0.0/fonts/noto-sans-bengali/v1.0.0/font.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fakir-8/font-cdn@v1.1.0/fonts/noto-sans-bengali/v1.0.0/font.css">
 
 <!-- Inter Tight: Latin UI text -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fakir-8/font-cdn@v1.0.0/fonts/inter-tight/v1.0.0/font.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fakir-8/font-cdn@v1.1.0/fonts/inter-tight/v1.0.0/font.css">
 ```
 
 Then use the CSS families:
 
 ```css
+.potro-body  { font-family: "Potro Sans Bangla CDN", "Noto Sans Bengali CDN", sans-serif; font-weight: 500; }
+.hadi-title  { font-family: "Hadi CDN", "Noto Sans Bengali CDN", sans-serif; font-style: italic; }
 .bangla-body { font-family: "Kalpurush CDN", serif; }
 .bangla-ui   { font-family: "Noto Sans Bengali CDN", sans-serif; }
 .latin-ui    { font-family: "Inter Tight CDN", sans-serif; }
@@ -57,7 +65,7 @@ Features:
 2. Include `font.css`, one or more `.woff2` files, and `OFL.txt` (or your license file). Every WOFF2 in the folder must be referenced by `font.css`, and every `url(...)` must point to an existing file.
 3. Optionally add `fonts/<family-slug>/meta.json` to set `name`, `familyName`, `designer`, `description`, `scripts`, `tags`, `generic`, `fallbackFamilies`, and `preview`. Without it, the scanner reads the family name from `font.css` and infers tags from the folder name.
 4. Run `npm test` and `npm run build` locally to confirm discovery, tag resolution, and validation.
-5. Commit and push to `main`, then tag that commit with a new `v*` tag (`v1.1.0`, for example) and push the tag. Pushing a tag triggers the deploy workflow and makes the new font visible in the gallery. A commit without a tag is still discovered, but stays hidden and reported as a warning until it is tagged.
+5. Commit and push to `main`, then tag that commit with a new `v*` tag (`v1.2.0`, for example) and push the tag. Pushing a tag triggers the deploy workflow and makes the new font visible in the gallery. A commit without a tag is still discovered, but stays hidden and reported as a warning until it is tagged.
 
 Each `font.css` face can declare `font-weight`, `font-style`, and `font-display`. The scanner records every face, including variable weight ranges. `meta.json` values are optional; inferred defaults keep new font folders zero-config.
 
@@ -83,15 +91,15 @@ The generated `fonts-manifest.json` includes:
 
 ## Included fonts
 
-| CSS family | Use for | Font version | WOFF2 file | Size |
+| CSS family | Use for | Styles | WOFF2 files | Size |
 | --- | --- | --- | --- | --- |
-| `"Kalpurush CDN"` | Bengali body text | Kalpurush 0.258 (Unicode) | [kalpurush-regular.woff2](fonts/kalpurush/v1.0.0/kalpurush-regular.woff2) | 114,424 B (111.74 KB) |
-| `"Noto Sans Bengali CDN"` | Bengali UI text | Noto Sans Bengali 3.011 | [notosansbengali-regular.woff2](fonts/noto-sans-bengali/v1.0.0/notosansbengali-regular.woff2) | 57,880 B (56.52 KB) |
-| `"Inter Tight CDN"` | Latin UI text | Inter Tight 3.004 | [intertight-regular.woff2](fonts/inter-tight/v1.0.0/intertight-regular.woff2) | 107,872 B (105.34 KB) |
+| `"Potro Sans Bangla CDN"` | Bengali body and UI | 400 Regular, 500 Medium, 600 SemiBold, 700 Bold | [regular](fonts/potro-sans-bangla/v1.0.0/potrosansbangla-regular.woff2), [medium](fonts/potro-sans-bangla/v1.0.0/potrosansbangla-medium.woff2), [semibold](fonts/potro-sans-bangla/v1.0.0/potrosansbangla-semibold.woff2), [bold](fonts/potro-sans-bangla/v1.0.0/potrosansbangla-bold.woff2) | 282,936 B (276.30 KB) total |
+| `"Hadi CDN"` | Bengali display | 400 Regular, 400 Italic | [regular](fonts/hadi/v1.0.0/hadi-regular.woff2), [italic](fonts/hadi/v1.0.0/hadi-italic.woff2) | 67,232 B (65.66 KB) total |
+| `"Kalpurush CDN"` | Bengali body text | 400 Regular | [kalpurush-regular.woff2](fonts/kalpurush/v1.0.0/kalpurush-regular.woff2) | 114,424 B (111.74 KB) |
+| `"Noto Sans Bengali CDN"` | Bengali UI text | 400 Regular | [notosansbengali-regular.woff2](fonts/noto-sans-bengali/v1.0.0/notosansbengali-regular.woff2) | 57,880 B (56.52 KB) |
+| `"Inter Tight CDN"` | Latin UI text | 400 Regular | [intertight-regular.woff2](fonts/inter-tight/v1.0.0/intertight-regular.woff2) | 107,872 B (105.34 KB) |
 
-All three files are static weight 400, style `normal`. Each `font.css` uses `font-display: swap` and relative `./…woff2` URLs.
-
-Exact tagged tree size: **319,155 bytes (311.67 KB)**, including the README, CSS, license files, and test page. Total WOFF2 payload: **280,176 bytes (273.61 KB)**. This is well below jsDelivr's 150 MB repo limit and 20 MB per-file limit.
+Each `font.css` uses `font-display: swap` and relative `./…woff2` URLs. Potro Sans Bangla ships four static weights and Hadi ships regular and italic faces. Total WOFF2 payload: **630,344 bytes (615.57 KB)**, well below jsDelivr's 150 MB repo limit and 20 MB per-file limit.
 
 ## Test page
 
@@ -114,14 +122,21 @@ One-time repository setting: **Settings → Pages → Build and deployment → S
 
 ## Versioning and caching
 
-- `@v1.0.0` in the URL is the Git release tag that makes jsDelivr cache the files as an immutable release.
+- `@v1.1.0` in the URL is the current Git release tag that makes jsDelivr cache the files as an immutable release.
 - `/v1.0.0/` after the font folder is the font bundle's own version directory.
-- To publish a change, commit it, create a new tag such as `v1.0.1`, push the tag, and update your `<link>` tags. Do not point production pages at `@main`.
+- To publish a change, commit it, create a new tag such as `v1.2.0`, push the tag, and update your `<link>` tags. Do not point production pages at `@main`.
 
 ## Sources and licenses
 
 - **Kalpurush** — Md. Tanbin Islam Siyam, Avro Free Bangla Font Project. Source: <https://github.com/potasiyam/Kalpurush> (`release/Kalpurush0.258ship.ttf`). SIL Open Font License 1.1; see [fonts/kalpurush/v1.0.0/OFL.txt](fonts/kalpurush/v1.0.0/OFL.txt).
 - **Noto Sans Bengali** — The Noto Project Authors. Source: <https://github.com/google/fonts/tree/main/ofl/notosansbengali>. The static Regular cut was taken from the official variable TTF. SIL Open Font License 1.1; see [fonts/noto-sans-bengali/v1.0.0/OFL.txt](fonts/noto-sans-bengali/v1.0.0/OFL.txt).
 - **Inter Tight** — Rasmus Andersson / The Inter Project Authors. Source: <https://github.com/google/fonts/tree/main/ofl/intertight>. The static Regular cut was taken from the official variable TTF. SIL Open Font License 1.1; see [fonts/inter-tight/v1.0.0/OFL.txt](fonts/inter-tight/v1.0.0/OFL.txt).
+- **Potro Sans Bangla** — Codepotro Fonts. Four static weights (Regular, Medium, SemiBold, Bold) sourced from [Fontbd](https://fontbd.com/free-font/potro-sans-bangla/) (`download-font?cp-font-id=997`); upstream source: <https://github.com/codepotro-fonts/Potro-Sans-Bangla>. SIL Open Font License 1.1; see [fonts/potro-sans-bangla/v1.0.0/OFL.txt](fonts/potro-sans-bangla/v1.0.0/OFL.txt).
+- **Hadi** — Jayed Ahsan Saad & Codepotro Fonts, enhanced by Okkhor52. Regular and Italic sourced from [Fontbd](https://fontbd.com/free-font/hadi/) (`download-font?cp-font-id=2381`). SIL Open Font License 1.1; see [fonts/hadi/v1.0.0/OFL.txt](fonts/hadi/v1.0.0/OFL.txt).
 
 The fonts were converted with `fonttools ttLib.woff2 compress`. Source TTF files are not committed. OpenType shaping tables were kept; Kalpurush retains `akhn`, `half`, `blwf`, `pstf`, `rphf`, `haln`, and its other GSUB features.
+
+### Bengali sources reviewed
+
+- **Fontbd** — used for Potro Sans Bangla and Hadi, which Fontbd publishes under SIL OFL 1.1.
+- **Lipighor**, **Okkhor52**, and **Fontlipi** — not included. Their free font terms allow design use but forbid copying, redistributing, or (for Okkhor52) converting the font files, so hosting them on a public CDN would break those terms. Download those fonts directly from <https://lipighor.com/>, <https://okkhor52.com/>, and <https://fontlipi.com/>.

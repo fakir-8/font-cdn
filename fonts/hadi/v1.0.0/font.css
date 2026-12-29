@@ -1,0 +1,19 @@
+/* Hadi (Regular and Italic) — Jayed Ahsan Saad & Codepotro Fonts.
+   Sourced from Fontbd: https://fontbd.com/free-font/hadi/
+   SIL Open Font License 1.1. See OFL.txt in this folder. */
+
+@font-face {
+  font-family: "Hadi CDN";
+  src: url("./hadi-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hadi CDN";
+  src: url("./hadi-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}

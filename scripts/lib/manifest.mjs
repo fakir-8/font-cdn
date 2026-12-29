@@ -467,9 +467,11 @@ function buildFont(root, familySlug, familyAbs, versionFolder, gitContext, repos
           : "ABCDEFGHIJKLMNOPQRSTUVWXYZ · 0123456789",
   };
 
+  const styleOrder = (style) => (style === "normal" ? 0 : style.startsWith("italic") ? 1 : 2);
   const facesSorted = [...bundle.faces].sort(
     (a, b) =>
       a.weight - b.weight ||
+      styleOrder(a.style) - styleOrder(b.style) ||
       a.style.localeCompare(b.style) ||
       a.file.localeCompare(b.file) ||
       String(a.weightRange || "").localeCompare(String(b.weightRange || "")),

@@ -1,0 +1,15 @@
+{
+  "name": "Potro Sans Bangla",
+  "designer": "Codepotro Fonts",
+  "foundry": "Codepotro Fonts",
+  "description": "A four-weight Bengali sans serif sourced from Fontbd. Clear letterforms and even rhythm for body text, labels, and interfaces.",
+  "source": "https://fontbd.com/free-font/potro-sans-bangla/",
+  "scripts": ["Bangla"],
+  "tags": ["Bangla", "Sans", "Body", "UI"],
+  "generic": "sans-serif",
+  "fallbackFamilies": ["Noto Sans Bengali CDN"],
+  "preview": {
+    "large": "পত্রে, পর্দায়, পথে।",
+    "small": "ক্ষ, জ্ঞ, ন্ত্র, স্ক্র, কৃষ্ণ, ৳ ১,২৩৪.৫৬"
+  }
+}

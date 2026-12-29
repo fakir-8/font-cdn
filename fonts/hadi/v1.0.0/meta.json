@@ -1,0 +1,15 @@
+{
+  "name": "Hadi",
+  "designer": "Jayed Ahsan Saad & Codepotro Fonts",
+  "foundry": "Codepotro Fonts / Okkhor52",
+  "description": "A display Bengali face with a hand-cut rhythm, paired in regular and italic. Sourced from Fontbd and released under SIL OFL 1.1.",
+  "source": "https://fontbd.com/free-font/hadi/",
+  "scripts": ["Bangla"],
+  "tags": ["Bangla", "Display", "Italic"],
+  "generic": "sans-serif",
+  "fallbackFamilies": ["Noto Sans Bengali CDN", "Kalpurush CDN"],
+  "preview": {
+    "large": "হাদি রংধনু",
+    "small": "আমার সোনার বাংলা — ক্ষ, জ্ঞ, ন্ত্র, স্ক্র, কৃষ্ণ"
+  }
+}
