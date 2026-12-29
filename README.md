@@ -65,7 +65,7 @@ Features:
 2. Include `font.css`, one or more `.woff2` files, and `OFL.txt` (or your license file). Every WOFF2 in the folder must be referenced by `font.css`, and every `url(...)` must point to an existing file.
 3. Optionally add `fonts/<family-slug>/meta.json` to set `name`, `familyName`, `designer`, `description`, `scripts`, `tags`, `generic`, `fallbackFamilies`, and `preview`. Without it, the scanner reads the family name from `font.css` and infers tags from the folder name.
 4. Run `npm test` and `npm run build` locally to confirm discovery, tag resolution, and validation.
-5. Commit and push to `main`, then tag that commit with a new `v*` tag (`v1.2.0`, for example) and push the tag. Pushing a tag triggers the deploy workflow and makes the new font visible in the gallery. A commit without a tag is still discovered, but stays hidden and reported as a warning until it is tagged.
+5. Commit and push to `main`, then tag that commit with a new `v*` tag (`v1.2.0`, for example) and push the tag. Pushing a tag triggers the deploy workflow, which builds the tagged content and publishes it through `main` so the new font becomes visible in the gallery. A commit without a tag is still discovered, but stays hidden and reported as a warning until it is tagged.
 
 Each `font.css` face can declare `font-weight`, `font-style`, and `font-display`. The scanner records every face, including variable weight ranges. `meta.json` values are optional; inferred defaults keep new font folders zero-config.
 
@@ -114,9 +114,9 @@ jsDelivr serves `.html` files as `text/plain`, so the CDN copy of the test page 
 
 ## Deployment (GitHub Pages)
 
-`.github/workflows/deploy-gallery.yml` runs on pushes to `main` that touch `fonts/**`, `gallery/**`, `scripts/**`, `package.json`, `README.md`, or the workflow file, on `v*` tag pushes, and on manual `workflow_dispatch`.
+`.github/workflows/deploy-gallery.yml` runs on pushes to `main` that touch `fonts/**`, `gallery/**`, `scripts/**`, `package.json`, `README.md`, or the workflow file, on `v*` tag pushes, and on manual `workflow_dispatch` (with an optional `release_tag` input to build a tag while deploying through `main`).
 
-The build job checks out with `fetch-depth: 0` so all tags are available, runs `npm test`, generates `dist/fonts-manifest.json`, stages `dist/` with the gallery, runs `npm run lint`, then uploads the Pages artifact. The deploy job publishes that artifact with `actions/deploy-pages`.
+On a `v*` tag push, the handoff job dispatches the deploy on `main` with the tag passed as `release_tag`. GitHub Pages can accept a tag-ref deploy as successful while continuing to serve the prior artifact, so publishing always runs from `main`. The build job checks out `inputs.release_tag` (or the triggering ref) with `fetch-depth: 0` so all tags are available, runs `npm test`, generates `dist/fonts-manifest.json`, stages `dist/` with the gallery, runs `npm run lint`, then uploads the Pages artifact. The deploy job publishes that artifact with `actions/deploy-pages`.
 
 One-time repository setting: **Settings → Pages → Build and deployment → Source** must be set to **GitHub Actions**, not **Deploy from a branch** (which serves this README as a Jekyll site). After that, every push or tag runs the workflow and updates the live gallery at <https://fakir-8.github.io/font-cdn/>.
 

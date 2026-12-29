@@ -14,6 +14,12 @@ on:
       - "README.md"
       - ".github/workflows/deploy-gallery.yml"
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to build while deploying through main"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -26,14 +32,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  handoff:
+    name: Hand off tag release to main
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch tag gallery deploy on main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          PAYLOAD="$(jq -cn --arg ref "main" --arg tag "$RELEASE_TAG" '{ref: $ref, inputs: {release_tag: $tag}}')"
+          curl -fsS --retry 3 -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/deploy-gallery.yml/dispatches" \
+            -d "$PAYLOAD"
+
   build:
     name: Build and validate gallery
+    if: github.event_name != 'push' || github.ref_type != 'tag'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository with tags
         uses: actions/checkout@v6
         with:
+          ref: ${{ inputs.release_tag || github.ref }}
           fetch-depth: 0
+          fetch-tags: true
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
