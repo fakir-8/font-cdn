@@ -11,6 +11,7 @@ on:
       - "gallery/**"
       - "scripts/**"
       - "package.json"
+      - "README.md"
       - ".github/workflows/deploy-gallery.yml"
   workflow_dispatch:
 
