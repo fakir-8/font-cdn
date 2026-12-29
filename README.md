@@ -110,7 +110,7 @@ jsDelivr serves `.html` files as `text/plain`, so the CDN copy of the test page 
 
 The build job checks out with `fetch-depth: 0` so all tags are available, runs `npm test`, generates `dist/fonts-manifest.json`, stages `dist/` with the gallery, runs `npm run lint`, then uploads the Pages artifact. The deploy job publishes that artifact with `actions/deploy-pages`.
 
-One-time repository setting: **Settings → Pages → Build and deployment → Source** must be set to **GitHub Actions**. After that, every push or tag runs the workflow and updates the live gallery at <https://fakir-8.github.io/font-cdn/>.
+One-time repository setting: **Settings → Pages → Build and deployment → Source** must be set to **GitHub Actions**, not **Deploy from a branch** (which serves this README as a Jekyll site). After that, every push or tag runs the workflow and updates the live gallery at <https://fakir-8.github.io/font-cdn/>.
 
 ## Versioning and caching
 
